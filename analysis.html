@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameInsight Pro - 游戏测评分析系统</title>
+    <link rel="stylesheet" href="analysis-style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">
+            <span class="icon">🎮</span>
+            <h1>GameInsight Pro</h1>
+        </div>
+        <div class="header-controls">
+            <div id="apiBanner" class="api-banner">
+                <div id="apiStatusDot" class="status-dot"></div>
+                <span id="apiBannerText">正在检测 API 配置...</span>
+                <button id="btnBannerConfig" class="btn-text">配置 API</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- 步骤指示器 -->
+        <div class="steps-container">
+            <div class="step active" data-step="1">
+                <div class="step-number">1</div>
+                <div class="step-label">上传素材</div>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" data-step="2">
+                <div class="step-number">2</div>
+                <div class="step-label">选择分析等级</div>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" data-step="3">
+                <div class="step-number">3</div>
+                <div class="step-label">生成报告</div>
+            </div>
+        </div>
+
+        <!-- 第一步：上传素材 -->
+        <section id="step1" class="step-content active">
+            <div class="content-card">
+                <h2>上传游戏截图或视频</h2>
+                <p class="subtitle">支持 JPG, PNG, GIF, MP4 (单文件最大 100MB)</p>
+                
+                <div id="uploadZone" class="upload-zone">
+                    <div class="upload-placeholder">
+                        <span class="upload-icon">📁</span>
+                        <p>点击或拖拽文件到此处</p>
+                    </div>
+                    <input type="file" id="fileInput" multiple accept="image/*,video/*" style="display: none;">
+                </div>
+
+                <div id="previewContainer" class="preview-grid"></div>
+
+                <div class="form-group">
+                    <label>游戏名称（选填）</label>
+                    <input type="text" id="gameName" placeholder="例如：原神、王者荣耀...">
+                </div>
+                
+                <div class="form-group">
+                    <label>补充说明（选填）</label>
+                    <textarea id="gameDesc" placeholder="例如：这是一款二次元开放世界游戏..."></textarea>
+                </div>
+
+                <div class="step-actions">
+                    <button class="btn-next" id="btnStep1Next" disabled>下一步 →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第二步：选择等级 -->
+        <section id="step2" class="step-content">
+            <div class="content-card">
+                <h2>选择分析深度</h2>
+                <div class="level-grid">
+                    <div class="level-card" data-level="simple">
+                        <div class="level-icon">📝</div>
+                        <h3>简单版报告</h3>
+                        <p>包含美术风格、核心玩法、商业化、竞品分析的基础描述。</p>
+                    </div>
+                    <div class="level-card" data-level="complex">
+                        <div class="level-icon">💡</div>
+                        <h3>复杂版报告</h3>
+                        <p>在基础分析之上，增加针对性的优化建议和改进方向。</p>
+                    </div>
+                    <div class="level-card" data-level="deep">
+                        <div class="level-icon">🚀</div>
+                        <h3>深度分析版</h3>
+                        <p>全维度洞察，包含用户画像、痛点根源挖掘及战略级建议。</p>
+                    </div>
+                </div>
+
+                <div class="step-actions">
+                    <button class="btn-back" id="btnStep2Back">← 上一步</button>
+                    <button class="btn-next" id="btnStep2Next" disabled>开始分析 →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第三步：生成报告 -->
+        <section id="step3" class="step-content">
+            <div class="content-card">
+                <div id="analysisProgress" class="analysis-progress">
+                    <div class="progress-icon">🤖</div>
+                    <h2 id="aiModeTag" class="ai-mode-tag">正在初始化...</h2>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p class="progress-text" id="progressText">准备中...</p>
+                </div>
+
+                <div id="reportContainer" class="report-container" style="display: none;">
+                    <div class="report-header">
+                        <h2>📊 游戏测评分析报告</h2>
+                        <div class="report-meta">
+                            <span id="reportLevel"></span>
+                            <span id="reportTime"></span>
+                            <span id="reportAiMode"></span>
+                        </div>
+                        <div class="report-actions">
+                            <button class="btn-action" onclick="exportReport('pdf')">📄 导出PDF</button>
+                            <button class="btn-action" onclick="exportReport('word')">📝 导出Word</button>
+                            <button class="btn-action" onclick="shareReport()">🔗 分享报告</button>
+                        </div>
+                    </div>
+
+                    <div id="reportContent" class="report-content"></div>
+
+                    <div class="report-footer">
+                        <button class="btn-back" onclick="location.reload()">← 重新分析</button>
+                        <button class="btn-next" onclick="saveToHistory()">保存到历史记录</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- API 配置弹窗 -->
+    <div id="apiConfigModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>⚙️ 系统设置</h3>
+                <button id="btnCloseApiConfig" class="btn-close">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>后端地址</label>
+                    <div class="input-row">
+                        <input type="text" id="cfgBackendUrl" placeholder="http://localhost:8888">
+                        <button id="btnTestBackend" class="btn-secondary">测试连接</button>
+                    </div>
+                    <small id="backendTestResult"></small>
+                </div>
+                
+                <hr class="divider">
+                
+                <div class="form-group">
+                    <label>大模型 API Key <span class="badge">OpenAI 格式</span></label>
+                    <div class="input-row">
+                        <input type="password" id="cfgApiKey" placeholder="sk-...">
+                        <button class="btn-icon" onclick="togglePassword()">👁️</button>
+                    </div>
+                    <small>配置后将启用真实 AI 分析，否则使用模拟数据。</small>
+                </div>
+
+                <div class="form-group">
+                    <label>模型名称</label>
+                    <select id="cfgModel">
+                        <option value="gpt-4o">GPT-4o (推荐)</option>
+                        <option value="gpt-4-turbo">GPT-4 Turbo</option>
+                        <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+                        <option value="glm-4">GLM-4</option>
+                        <option value="glm-5">GLM-5</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>API Base URL (可选)</label>
+                    <input type="text" id="cfgBaseUrl" placeholder="例如: https://api.openai.com/v1">
+                </div>
+                
+                <div id="configStatus" class="config-status"></div>
+            </div>
+            <div class="modal-footer">
+                <button id="btnCancelConfig" class="btn-secondary">取消</button>
+                <button id="btnSaveConfig" class="btn-primary">保存配置</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部按钮 -->
+    <button id="btnOpenApiConfig" class="float-config-btn" title="设置">⚙️</button>
+
+    <!-- 引入导出库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://unpkg.com/html-docx-js/dist/html-docx.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script src="analysis-script-new.js"></script>
+</body>
+</html>

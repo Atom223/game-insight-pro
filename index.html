@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameInsight Pro - AI 驱动的游戏测评系统</title>
+    <link rel="stylesheet" href="analysis-style.css">
+    <style>
+        /* 首页特有样式，不影响 analysis.html */
+        .landing-hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 2rem;
+            min-height: 80vh;
+            background: radial-gradient(circle at center, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+        }
+
+        .landing-title {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(139, 92, 246, 0.3);
+        }
+
+        .landing-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin-bottom: 3rem;
+        }
+
+        .landing-cta {
+            padding: 1rem 3rem;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .landing-cta:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(139, 92, 246, 0.5);
+        }
+
+        .features-section {
+            padding: 4rem 2rem;
+            background: rgba(26, 29, 45, 0.5);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-blue);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .feature-desc {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .landing-footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">
+            <span class="icon">🎮</span>
+            <h1>GameInsight Pro</h1>
+        </div>
+        <div class="header-controls">
+            <a href="https://github.com/your-repo" target="_blank" class="btn-text">GitHub</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="landing-hero">
+            <h1 class="landing-title">AI 驱动的游戏深度测评</h1>
+            <p class="landing-subtitle">
+                上传游戏截图或视频，一键生成包含美术风格、核心玩法、商业化评估及竞品分析的专业级报告。
+            </p>
+            <a href="analysis.html" class="landing-cta">🚀 开始免费测评</a>
+        </section>
+
+        <section class="features-section">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3 class="feature-title">美术风格分析</h3>
+                    <p class="feature-desc">深度解析游戏美术题材、视觉表现力及用户接受度，提供针对性的美术优化建议。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚔️</div>
+                    <h3 class="feature-title">核心玩法拆解</h3>
+                    <p class="feature-desc">从循环机制到数值体验，全面剖析玩法优劣势，挖掘用户痛点与改进空间。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3 class="feature-title">商业化评估</h3>
+                    <p class="feature-desc">基于市场数据分析付费点设计，平衡用户体验与商业变现，提升产品 LTV。</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="landing-footer">
+        <p>© 2026 GameInsight Pro. All rights reserved. Powered by LLM.</p>
+    </footer>
+</body>
+</html>
